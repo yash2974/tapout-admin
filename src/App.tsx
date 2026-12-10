@@ -8,6 +8,7 @@ import { PackDetailPage } from './pages/PackDetail';
 import { UploadPage } from './pages/Upload';
 import { DailyPage } from './pages/Daily';
 import { AnalyticsPage } from './pages/Analytics';
+import { DailyStatsPage } from './pages/DailyStats';
 import { SettingsPage } from './pages/Settings';
 
 export function App() {
@@ -24,7 +25,7 @@ export function App() {
           ))}
         </ul>
         <p className="muted">
-          Fix <code>admin_dashboard/.env.{import.meta.env.MODE}</code> (copy it from <code>.env.{import.meta.env.MODE}.example</code>) and
+          Fix <code>.env.{import.meta.env.MODE}</code> (copy it from <code>.env.{import.meta.env.MODE}.example</code>) and
           rebuild. Only the anon / publishable key belongs there, never the service-role key.
         </p>
       </div>
@@ -66,6 +67,7 @@ function Shell() {
           <NavLink to="/daily" end>
             Daily challenge
           </NavLink>
+          <NavLink to="/stats">Daily stats</NavLink>
           <NavLink to="/analytics">Analytics</NavLink>
           <NavLink to="/settings">Environment</NavLink>
           <span className="spacer" />
@@ -81,6 +83,7 @@ function Shell() {
             <Route path="/upload" element={<UploadPage />} />
             <Route path="/daily" element={<DailyPage />} />
             <Route path="/daily/upload" element={<UploadPage key="daily" daily />} />
+            <Route path="/stats" element={<DailyStatsPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/packs" replace />} />

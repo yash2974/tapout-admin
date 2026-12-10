@@ -324,6 +324,81 @@ export const stats = {
   adoption: (c: SupabaseClient) => rpcRows<AdoptionRow>(c, 'admin_stats_pack_adoption', {}),
 };
 
+// --- Daily stats (migration 20261210120000_admin_daily_stats.sql) ------------
+
+/** Time zones the daily stats functions accept. */
+export type StatsTz = 'UTC' | 'Asia/Kolkata';
+
+export interface DayStat {
+  day: string;
+  players: number;
+  new_players: number;
+  returning_players: number;
+  plays: number;
+  wins: number;
+  losses: number;
+  play_minutes: number;
+  classic_players: number;
+  ta_players: number;
+  daily_players: number;
+  daily_plays: number;
+  daily_winners: number;
+  hints_used: number;
+  moves_bought: number;
+  bombs_used: number;
+  ad_hearts: number;
+  coins_spent: number;
+  purchases: number;
+  buyers: number;
+  coins_purchased: number;
+}
+
+export interface RetentionRow {
+  cohort_day: string;
+  new_players: number;
+  d1: number | null;
+  d3: number | null;
+  d7: number | null;
+  d30: number | null;
+}
+
+export interface HourRow {
+  hour: number;
+  plays: number;
+  players: number;
+}
+
+export interface VersionRow {
+  app_version: string;
+  players: number;
+  plays: number;
+  last_play: string;
+}
+
+export const dayStats = {
+  days: (c: SupabaseClient, r: DateRange, tz: StatsTz) =>
+    rpcRows<DayStat>(c, 'admin_stats_days', { p_from: r.from, p_to: r.to, p_tz: tz }),
+  retention: (c: SupabaseClient, r: DateRange, tz: StatsTz) =>
+    rpcRows<RetentionRow>(c, 'admin_stats_retention', { p_from: r.from, p_to: r.to, p_tz: tz }),
+  hours: (c: SupabaseClient, r: DateRange, tz: StatsTz) =>
+    rpcRows<HourRow>(c, 'admin_stats_hours', { p_from: r.from, p_to: r.to, p_tz: tz }),
+  versions: (c: SupabaseClient, r: DateRange, tz: StatsTz) =>
+    rpcRows<VersionRow>(c, 'admin_stats_versions', { p_from: r.from, p_to: r.to, p_tz: tz }),
+};
+
+/** Today's calendar date (YYYY-MM-DD) in [tz]. */
+export function todayIn(tz: StatsTz, now = new Date()): string {
+  // en-CA formats as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
+/** The last [n] days up to today in [tz], inclusive. */
+export function lastNDaysIn(n: number, tz: StatsTz, now = new Date()): DateRange {
+  const to = todayIn(tz, now);
+  const from = new Date(Date.parse(`${to}T00:00:00Z`) - (n - 1) * 86_400_000);
+  return { from: isoDay(from), to };
+}
+
 export function isoDay(d: Date): string {
   return d.toISOString().slice(0, 10);
 }

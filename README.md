@@ -26,6 +26,13 @@ the public project URL and publishable key. Clone it next to TapOut
   and purchases from `wallet_tx`), bombs and hints, ad hearts, and adoption
   of downloadable packs. It has a date range and pack filter, and CSV export
   on every table. All figures are aggregates, with no account ids or emails.
+- **Daily stats** (`#/stats`): an **IST / UTC** switch decides where each day
+  starts. Players who played, new and returning players, plays and win rate,
+  minutes played, players per mode (classic, Time Attack, Daily Challenge),
+  Daily Challenge players / attempts / winners, hints, bombs, ad hearts and
+  ad moves, Play purchases; plus plays by hour of day, sign-up retention (day
+  1 / 3 / 7 / 30) and app versions. Needs TapOut migration
+  `20261210120000_admin_daily_stats.sql`.
 - **Environment**: what the build points at, plus the full audit log.
 - **CLI** (`npm run packs`) uses the same code for Claude Code and scripts.
 

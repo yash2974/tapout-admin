@@ -13,7 +13,11 @@ export const REPO = resolve(__dirname, '..', '..');
 const MIGRATIONS = process.env.TAPOUT_MIGRATIONS ?? resolve(REPO, '..', 'TapOut', 'supabase', 'migrations');
 export const LEVEL_PACKS_FILE = '20261125000000_level_packs.sql';
 /** Later migrations that need level_packs; left out with it. */
-const NEEDS_LEVEL_PACKS = ['20261126120000_level_pack_types.sql', '20261129120000_daily_challenge.sql'];
+const NEEDS_LEVEL_PACKS = [
+  '20261126120000_level_pack_types.sql',
+  '20261129120000_daily_challenge.sql',
+  '20261210120000_admin_daily_stats.sql',
+];
 
 const STUBS = `
 CREATE ROLE anon NOLOGIN;
