@@ -1,0 +1,42 @@
+{
+  "name": "tapout-admin-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:uat": "vite --mode uat",
+    "dev:prod": "vite --mode prod",
+    "build:uat": "tsc --noEmit -p . && vite build --mode uat --outDir dist/uat",
+    "build:prod": "tsc --noEmit -p . && vite build --mode prod --outDir dist/prod",
+    "preview:uat": "vite preview --mode uat --outDir dist/uat",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:sql": "vitest run --config vitest.sql.config.ts",
+    "packs": "tsx cli/packs.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.10",
+    "@types/react": "^19.3.2",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

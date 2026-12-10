@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Real env files hold keys and admin credentials: never commit them.
+# Only the *.example files are tracked.
+.env
+.env.*
+!.env.uat.example
+!.env.prod.example

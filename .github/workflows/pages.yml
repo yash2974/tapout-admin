@@ -1,0 +1,57 @@
+# Builds the packs admin dashboard in PROD mode and publishes it to GitHub
+# Pages (https://yash2974.github.io/tapout-admin/). Runs on pushes to main,
+# or by hand (Actions → Run workflow).
+#
+# The build only ever contains the PUBLIC values below (project URL +
+# publishable/anon key, both repository *variables*). Never add the
+# service-role / secret key here: every admin action is checked by the
+# database's is_admin() RLS, not by the page.
+name: Admin dashboard → GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Write .env.prod from repository variables
+        env:
+          URL: ${{ vars.ADMIN_PROD_SUPABASE_URL }}
+          KEY: ${{ vars.ADMIN_PROD_SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$URL" && test -n "$KEY" || { echo "Set repo variables ADMIN_PROD_SUPABASE_URL and ADMIN_PROD_SUPABASE_ANON_KEY"; exit 1; }
+          case "$KEY" in sb_secret_*) echo "Refusing a secret key"; exit 1;; esac
+          printf 'VITE_TAPOUT_ENV=prod\nVITE_SUPABASE_URL=%s\nVITE_SUPABASE_ANON_KEY=%s\n' "$URL" "$KEY" > .env.prod
+      - run: npm run build:prod
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/prod
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
