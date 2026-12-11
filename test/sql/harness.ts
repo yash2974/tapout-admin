@@ -17,6 +17,7 @@ const NEEDS_LEVEL_PACKS = [
   '20261126120000_level_pack_types.sql',
   '20261129120000_daily_challenge.sql',
   '20261210120000_admin_daily_stats.sql',
+  '20261211120000_admin_new_players.sql',
 ];
 
 const STUBS = `

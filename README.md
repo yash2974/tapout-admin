@@ -33,6 +33,11 @@ the public project URL and publishable key. Clone it next to TapOut
   ad moves, Play purchases; plus plays by hour of day, sign-up retention (day
   1 / 3 / 7 / 30) and app versions. Needs TapOut migration
   `20261210120000_admin_daily_stats.sql`.
+  Click a **New players** tile to list those players' Google sign-in
+  emails (name, platform, app version, plays), with CSV export. Guests have no
+  server account, so they are not listed. Every load writes a
+  `view_new_player_emails` row to the audit log. Needs TapOut migration
+  `20261211120000_admin_new_players.sql`.
 - **Environment**: what the build points at, plus the full audit log.
 - **CLI** (`npm run packs`) uses the same code for Claude Code and scripts.
 

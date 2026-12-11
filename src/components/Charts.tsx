@@ -85,11 +85,20 @@ export function BarSeriesChart<T extends object>({
   );
 }
 
-export function StatTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="tile" title={hint}>
+export function StatTile({ label, value, hint, onClick }: { label: string; value: string; hint?: string; onClick?: () => void }) {
+  const body = (
+    <>
       <div className="tile-value">{value}</div>
       <div className="tile-label">{label}</div>
+    </>
+  );
+  return onClick ? (
+    <button type="button" className="tile tile-button" title={hint} onClick={onClick}>
+      {body}
+    </button>
+  ) : (
+    <div className="tile" title={hint}>
+      {body}
     </div>
   );
 }
