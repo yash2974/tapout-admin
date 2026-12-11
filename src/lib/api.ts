@@ -384,7 +384,22 @@ export const dayStats = {
     rpcRows<HourRow>(c, 'admin_stats_hours', { p_from: r.from, p_to: r.to, p_tz: tz }),
   versions: (c: SupabaseClient, r: DateRange, tz: StatsTz) =>
     rpcRows<VersionRow>(c, 'admin_stats_versions', { p_from: r.from, p_to: r.to, p_tz: tz }),
+  /** Personal data: every call is written to admin_audit_log (migration 20261211120000_admin_new_players.sql). */
+  newPlayers: (c: SupabaseClient, r: DateRange, tz: StatsTz) =>
+    rpcRows<NewPlayer>(c, 'admin_new_players', { p_from: r.from, p_to: r.to, p_tz: tz }),
 };
+
+/** A player whose account was created in the range. Guests have no account, so they are never listed. */
+export interface NewPlayer {
+  account_id: string;
+  email: string | null;
+  display_name: string | null;
+  joined_at: string;
+  platform: string | null;
+  app_version: string | null;
+  plays: number;
+  last_play: string | null;
+}
 
 /** Today's calendar date (YYYY-MM-DD) in [tz]. */
 export function todayIn(tz: StatsTz, now = new Date()): string {

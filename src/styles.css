@@ -157,6 +157,8 @@ tbody tr:hover { background: var(--hover); }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
 .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.tile-button { text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+.tile-button:hover { border-color: var(--text-secondary); }
 .tile-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tile-label { color: var(--text-secondary); font-size: 0.82rem; }
 .filters { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
